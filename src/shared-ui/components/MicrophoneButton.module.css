@@ -1,0 +1,123 @@
+.root {
+	width: var(--transcription-ui-microphone-size, 72px);
+	height: var(--transcription-ui-microphone-size, 72px);
+	border: none;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border-radius: 999px;
+	background: var(
+		--transcription-ui-microphone-background,
+		var(--btn-gradient, linear-gradient(135deg, #8b5cf6, #7c3aed))
+	);
+	color: var(--transcription-ui-microphone-icon-color, #fff);
+	box-shadow: var(
+		--transcription-ui-microphone-shadow,
+		0 4px 24px var(--brand-glow, rgba(124, 58, 237, 0.35))
+	);
+	transition:
+		transform 120ms ease,
+		box-shadow 120ms ease,
+		opacity 120ms ease;
+	position: relative;
+}
+
+.root::before {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	border-radius: 999px;
+	border: 2px solid var(--transcription-ui-microphone-ring, var(--brand-light, #a78bfa));
+	opacity: 0.3;
+	animation: transcriptionUiPulseRing 2.5s ease-in-out infinite;
+}
+
+.root:hover {
+	transform: scale(1.06);
+	box-shadow: var(
+		--transcription-ui-microphone-shadow-hover,
+		0 6px 32px var(--brand-glow, rgba(124, 58, 237, 0.45))
+	);
+}
+
+.root:active {
+	transform: scale(0.96);
+}
+
+.root:disabled,
+.disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+	box-shadow: none;
+	transform: none;
+}
+
+.root:disabled::before,
+.disabled::before,
+.compact::before {
+	display: none;
+}
+
+.compact {
+	--transcription-ui-microphone-size: 32px;
+	box-shadow: none;
+}
+
+.compact:hover,
+.compact:active {
+	transform: none;
+	box-shadow: none;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.icon :global(img),
+.icon :global(svg) {
+	display: block;
+	width: var(--transcription-ui-microphone-icon-size, 32px);
+	height: var(--transcription-ui-microphone-icon-size, 32px);
+	color: currentColor;
+	filter: var(--transcription-ui-microphone-icon-filter, brightness(0) invert(1));
+}
+
+.compact .icon :global(img),
+.compact .icon :global(svg) {
+	width: var(--transcription-ui-microphone-compact-icon-size, 16px);
+	height: var(--transcription-ui-microphone-compact-icon-size, 16px);
+}
+
+.stopIcon :global(img),
+.stopIcon :global(svg) {
+	width: var(--transcription-ui-microphone-stop-icon-size, 26px);
+	height: var(--transcription-ui-microphone-stop-icon-size, 26px);
+}
+
+.compact .stopIcon :global(img),
+.compact .stopIcon :global(svg) {
+	width: var(--transcription-ui-microphone-compact-stop-icon-size, 16px);
+	height: var(--transcription-ui-microphone-compact-stop-icon-size, 16px);
+}
+
+.fallback {
+	font-size: 1rem;
+	line-height: 1;
+}
+
+@keyframes transcriptionUiPulseRing {
+	0%,
+	100% {
+		opacity: 0.22;
+		transform: scale(1);
+	}
+
+	50% {
+		opacity: 0.42;
+		transform: scale(1.08);
+	}
+}

@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+	--workspace-bg: #06070A;
+	--workspace-surface: #090B0F;
+	--workspace-border: #21242A;
+	--workspace-hover: #14171D;
+	--workspace-text: #F5F7FA;
+	--workspace-muted-text: #8B92A0;
+	--workspace-primary: #F5F7FA;
+	--workspace-primary-text: #181B21;
+	--workspace-switch: #2D3139;
+	--workspace-switch-active: #F5F7FA;
+	--workspace-radius: 10px;
+
+	--bg-base: var(--workspace-bg);
+	--bg-surface: rgba(14, 16, 20, 0.8);
+	--bg-surface-solid: #10131A;
+	--bg-card: #0B0D12;
+	--bg-card-border: var(--workspace-border);
+	--text-primary: var(--workspace-text);
+	--text-secondary: #AAB0BC;
+	--text-muted: var(--workspace-muted-text);
+	--brand: #D8DDE8;
+	--brand-light: #EEF2FA;
+	--brand-glow: rgba(238, 242, 250, 0.18);
+	--brand-surface: rgba(238, 242, 250, 0.12);
+	--border: var(--workspace-border);
+	--border-focus: rgba(245, 247, 250, 0.42);
+	--btn-gradient: linear-gradient(135deg, #F5F7FA, #D7DDE7);
+	--btn-gradient-hover: linear-gradient(135deg, #FFF, #F5F7FA);
+	--danger: #FF6B7B;
+	--settings-popup-bg: rgba(11, 14, 20, 0.95);
+	--settings-popup-header-border: #20232A;
+	--select-bg: #11151C;
+	--select-text: var(--workspace-text);
+	--select-border: #272C35;
+	--scrollbar-thumb: rgba(245, 247, 250, 0.25);
+	--scrollbar-track: transparent;
+}
+
+[data-theme="light"] {
+	--workspace-bg: #F5F6F8;
+	--workspace-surface: #FFF;
+	--workspace-border: #D9DCE3;
+	--workspace-hover: #EEF1F6;
+	--workspace-text: #11151D;
+	--workspace-muted-text: #5D6777;
+	--workspace-primary: #10141B;
+	--workspace-primary-text: #F5F7FA;
+	--workspace-switch: #C9CED8;
+	--workspace-switch-active: #1C2533;
+
+	--bg-base: var(--workspace-bg);
+	--bg-surface: #FFF;
+	--bg-surface-solid: #FFF;
+	--bg-card: #FFF;
+	--bg-card-border: var(--workspace-border);
+	--text-primary: var(--workspace-text);
+	--text-secondary: #4A5362;
+	--text-muted: var(--workspace-muted-text);
+	--brand: #10141B;
+	--brand-light: #252D3B;
+	--brand-glow: rgba(16, 20, 27, 0.18);
+	--brand-surface: rgba(16, 20, 27, 0.08);
+	--border: var(--workspace-border);
+	--border-focus: rgba(16, 20, 27, 0.32);
+	--btn-gradient: linear-gradient(135deg, #11151D, #2C3442);
+	--btn-gradient-hover: linear-gradient(135deg, #1F2734, #3A4354);
+	--settings-popup-bg: rgba(255, 255, 255, 0.96);
+	--settings-popup-header-border: #DDE2EA;
+	--select-bg: #FFF;
+	--select-text: var(--workspace-text);
+	--select-border: #CFD5DE;
+}
+
+body {
+	margin: 0;
+	background: var(--workspace-bg);
+	color: var(--workspace-text);
+	font-family: "Manrope", "Inter", "Segoe UI", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}

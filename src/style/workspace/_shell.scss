@@ -1,0 +1,299 @@
+.workspace-shell {
+	display: flex;
+	width: 100%;
+	height: 100vh;
+	background: radial-gradient(circle at 22% -20%, rgba(62, 72, 92, 0.24), transparent 45%), var(--workspace-bg);
+	color: var(--workspace-text);
+}
+
+.workspace-sidebar {
+	width: 64px;
+	border-right: 1px solid var(--workspace-border);
+	background: color-mix(in oklab, var(--workspace-surface) 35%, transparent);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 0;
+	flex-shrink: 0;
+}
+
+.workspace-logo {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: var(--workspace-primary);
+	color: var(--workspace-primary-text);
+	font-size: 25px;
+	font-weight: 700;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.workspace-sidebar-divider {
+	width: 32px;
+	height: 1px;
+	background: var(--workspace-border);
+}
+
+.workspace-sidebar-divider-end {
+	margin-top: auto;
+	margin-bottom: 2px;
+}
+
+.workspace-sidebar-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	align-items: center;
+}
+
+.workspace-main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.workspace-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid var(--workspace-border);
+	padding: 16px 24px;
+}
+
+.workspace-header h1 {
+	margin: 0;
+	font-size: 40px;
+	line-height: 1;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.workspace-header p {
+	margin: 5px 0 0;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--workspace-muted-text);
+}
+
+.workspace-header-right {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.workspace-status-badge {
+	padding: 4px 9px;
+	border-radius: 999px;
+	border: 1px solid var(--workspace-border);
+	font-size: 12px;
+	line-height: 1;
+	font-weight: 500;
+	text-transform: lowercase;
+	color: var(--workspace-text);
+}
+
+.workspace-status-badge.is-error {
+	color: #FF8F9F;
+	border-color: rgba(255, 143, 159, 0.4);
+	background: rgba(255, 143, 159, 0.1);
+}
+
+.workspace-icon-button {
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--workspace-text);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+.workspace-icon-button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.workspace-icon-button:not(:disabled):hover {
+	background: var(--workspace-hover);
+}
+
+.workspace-icon-button.is-active {
+	background: var(--workspace-primary);
+	color: var(--workspace-primary-text);
+}
+
+.workspace-theme-button {
+	width: 30px;
+	height: 30px;
+}
+
+.workspace-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.workspace-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	border-bottom: 1px solid var(--workspace-border);
+	padding: 14px 24px;
+}
+
+.workspace-control-divider {
+	width: 1px;
+	height: 24px;
+	background: var(--workspace-border);
+}
+
+.workspace-control-select {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 38px;
+	border: 1px solid var(--workspace-border);
+	border-radius: 10px;
+	padding: 0 35px 0 12px;
+	background: color-mix(in oklab, var(--workspace-surface) 50%, transparent);
+	color: var(--workspace-text);
+	font-size: 14px;
+	line-height: 1;
+}
+
+.workspace-control-select.is-wide {
+	width: 205px;
+}
+
+.workspace-control-select.is-compact {
+	width: 165px;
+}
+
+.workspace-control-select select {
+	border: 0;
+	outline: 0;
+	background: transparent;
+	background-image: none;
+	background-position: initial;
+	background-size: auto;
+	color: inherit;
+	font-size: inherit;
+	font-family: inherit;
+	line-height: 1;
+	width: 100%;
+	margin: 0;
+	min-height: 0;
+	padding: 0;
+	padding-right: 14px;
+	appearance: none;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.workspace-control-select select:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.workspace-control-select select option {
+	color: #11151D;
+}
+
+.workspace-control-icon {
+	width: 14px;
+	height: 14px;
+	color: var(--workspace-muted-text);
+	flex-shrink: 0;
+}
+
+.workspace-chevron {
+	width: 14px;
+	height: 14px;
+	color: var(--workspace-muted-text);
+	position: absolute;
+	right: 11px;
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.workspace-write-mode {
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--workspace-text);
+	font-size: 16px;
+	line-height: 1;
+}
+
+.workspace-write-mode > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+	color: color-mix(in oklab, var(--workspace-text) 95%, var(--workspace-muted-text));
+}
+
+.workspace-switch {
+	display: inline-flex;
+	align-items: center;
+	cursor: pointer;
+}
+
+.workspace-switch input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.workspace-switch-track {
+	width: 32px;
+	height: 18px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--workspace-switch) 85%, transparent);
+	border: 1px solid transparent;
+	position: relative;
+	transition: background-color 0.16s ease;
+}
+
+.workspace-switch-thumb {
+	width: 13px;
+	height: 13px;
+	border-radius: 50%;
+	background: #FFF;
+	position: absolute;
+	top: 1.5px;
+	left: 1.5px;
+	transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.workspace-switch input:checked + .workspace-switch-track {
+	background: var(--workspace-switch-active);
+}
+
+.workspace-switch input:checked + .workspace-switch-track .workspace-switch-thumb {
+	transform: translateX(14px);
+	background: var(--workspace-primary-text);
+}
+
+[data-theme="light"] .workspace-switch input:checked + .workspace-switch-track .workspace-switch-thumb {
+	background: #FFF;
+}
+
+.workspace-switch input:focus-visible + .workspace-switch-track {
+	outline: 2px solid var(--border-focus);
+	outline-offset: 2px;
+}

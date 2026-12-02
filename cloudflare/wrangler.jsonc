@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "speechdesk-broker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-24",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "KEY_ROUTER",
+        "class_name": "KeyRouter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "KeyRouter"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}

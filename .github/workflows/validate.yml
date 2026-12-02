@@ -1,0 +1,59 @@
+name: Validate SpeechDesk
+
+on:
+  pull_request:
+
+jobs:
+  desktop:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install desktop dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate desktop build
+        run: pnpm check
+
+      - name: Package desktop app
+        run: pnpm tauri build --debug
+
+  broker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: cloudflare/pnpm-lock.yaml
+
+      - name: Install broker dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: cloudflare
+
+      - name: Validate broker
+        run: pnpm check
+        working-directory: cloudflare
